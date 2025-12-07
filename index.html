@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Agricultural System</title>
+    <!-- Animate.css for entrance transitions -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(120deg, #f8ffae 0%, #43cea2 45%, #185a9d 100%);
+    min-height: 100vh;
+    padding: 0;
+}
+.container {
+    max-width: 1240px;
+    margin: 44px auto 0 auto;
+    background: rgba(255,255,255,0.94);
+    border-radius: 34px;
+    box-shadow: 0 10px 55px rgba(44,171,220,0.21);
+    padding-bottom: 40px;
+    position:relative;
+}
+.header {
+    text-align: center;
+    color: #248d71;
+    margin-bottom: 22px;
+    padding: 56px 25px 20px 25px;
+    background: linear-gradient(113deg, #fcffe7 55%, #e1f7f7 100%);
+    border-radius: 34px 34px 0 0;
+    backdrop-filter: blur(7px);
+    animation: fadeDrop 1.1s;
+    box-shadow: 0 1px 14px #6ce5ff88;
+}
+@keyframes fadeDrop { 0%{opacity:0;transform:translateY(-28px);} 80%{opacity:1;transform:translateY(7px);} 100%{opacity:1;transform:translateY(0);} }
+.header h1 { font-size: 2.5em; margin-bottom: 10px; font-weight: 900; letter-spacing: 1.5px; }
+.header span.emoji { font-size:1.3em; animation:bounce 1.3s;}
+@keyframes bounce { 0% { transform: translateY(-16px);} 55%{ transform:translateY(8px);} 100%{transform:translateY(0);} }
+.header p { font-size: 1.20em; font-weight: 700; color: #1b8de8; }
+
+.showcase {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 44px;
+    margin: 0 auto 46px auto;
+    padding: 0 2vw 0 2vw;
+    max-width: 880px;
+}
+.showcase-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 180px;
+    padding: 29px 14px 18px 14px;
+    background: linear-gradient(140deg,#fff8e2 20%,#e6fabc 75%,#d3f8e2 100%);
+    box-shadow: 0 3px 26px #60d9fc51;
+    border-radius: 27px;
+    transition: transform 0.25s, box-shadow 0.22s;
+    animation: pop 1.1s cubic-bezier(.26,1.3,.38,.95);
+    cursor: pointer;
+    position: relative;
+    margin-bottom:2px;
+    border: 2px solid #e7fdd2;
+}
+.showcase-card:hover {
+    box-shadow: 0 9px 32px #fdb80766, 0 0 0 5px #41e89949;
+    transform:translateY(-5px) scale(1.055);
+    border-color: #ffdf70;
+}
+@keyframes pop {
+    0% {opacity:0; transform:scale(0.87) translateY(-24px);}
+    60%{opacity:1; transform:scale(1.07) translateY(8px);}
+    100%{opacity:1; transform:scale(1) translateY(0);}
+}
+.showcase-icon {
+    font-size: 3em;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 8px 18px #53eaff78) brightness(1.2);
+    animation: iconBounce 1.1s;
+}
+@keyframes iconBounce {
+    0% { transform:translateY(-35px) scale(0.85);}
+    55%{ transform:scale(1.1) translateY(12px);}
+    100%{transform:scale(1) translateY(0);}
+}
+.showcase-title {
+    font-size: 1.16em;
+    color: #0c8767;
+    font-weight: 800;
+    text-align:center;
+    line-height:1.18;
+    margin-top: 4px;
+    text-shadow:0 1.5px 1.5px #fcf9ce, 0 0 2px #88dbc922;
+}
+.showcase-card.crop .showcase-icon {color: #ffb400;}
+.showcase-card.crop .showcase-title {color: #f57d1f;}
+.showcase-card.yield .showcase-icon {color: #48acff;}
+.showcase-card.yield .showcase-title {color: #2f80c9;}
+.showcase-card.soil .showcase-icon {color: #a87e41;}
+.showcase-card.soil .showcase-title {color: #a78904;}
+@media (max-width: 960px) {
+    .showcase{gap:22px;}
+    .showcase-card{width:110px;padding:9px 3px 6px 3px;}
+    .showcase-title{font-size:0.91em;}
+    .showcase-icon{font-size:2em;}
+}
+
+.progress-steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 38px;
+    margin-bottom: 36px;
+    margin-top: 12px;
+    z-index:1;
+}
+.step {
+    display: flex; flex-direction: column; align-items: center; position: relative;
+}
+.circle {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, #6ecef5 0%, #f4e071 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8em;
+    font-weight: 700;
+    box-shadow: 0 1px 10px #f6e674a1;
+    margin-bottom: 8px;
+    border: 4px solid #fff;
+    transition: background 0.38s, border 0.3s, box-shadow 0.23s;
+}
+.step.active .circle {
+    background: linear-gradient(135deg, #ffd46b 60%, #2fd7d9 100%);
+    border-color: #ffe17e;
+    color: #fff;
+}
+.step.completed .circle { background: #14e29c; color: #fff !important; box-shadow: 0 0 12px #06e5cc93; }
+.step.completed .circle:after { content: "✔"; font-size: 1.25em; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);}
+.label {
+    color: #116db4; font-weight: 700; opacity: 0.98;
+    font-size: 1.11em;
+    margin-top: 2px;
+}
+.step:not(:last-child)::after {
+    content: "";
+    display: block; position: absolute; top: 26px; left: 64px;
+    width: 61px; height: 7px;
+    background: linear-gradient(90deg, #ffe7a2 32%, #b6f7f5 100%);
+    border-radius: 6px; z-index: -1;
+}
+@media (max-width: 900px) {
+    .container { max-width:97vw; }
+    .tab-content { padding: 14px 2vw;}
+    .showcase{gap:13px;}
+}
+@media (max-width: 700px) {
+    .header h1 { font-size:1.2em;}
+    .progress-steps { gap:14px;}
+    .circle { width:29px; height:29px;}
+    .showcase{gap:7px;}
+    .showcase-title{font-size:0.77em;}
+    .step:not(:last-child)::after {width:12px;}
+    .tab-content {padding:6px 2vw;}
+}
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 39px;
+    background: #ffeee2;
+    padding: 13px;
+    border-radius: 18px;
+    box-shadow: 0 2px 7px #fffcf88f;
+}
+.tab {
+    flex: 1;
+    padding: 17px 22px;
+    background: #f6eaff;
+    border: none;
+    border-radius: 11px;
+    color: #2496bc;
+    font-size: 1.13em;
+    cursor: pointer;
+    font-weight: 700;
+    letter-spacing:0.02em;
+    transition:all 0.18s cubic-bezier(.4,1.2,.55,1);
+    margin:0 4px;
+    outline:none;
+}
+.tab:hover, .tab:focus {
+    background: #ffe5ee;
+    color:#f7971e;
+    box-shadow:0 2px 10px #f7971e34;
+}
+.tab.active {
+    background: linear-gradient(133deg, #f9f296 62%, #e0fcff 100%);
+    color: #e3631f;
+    box-shadow: 0 2px 24px #ffe64d50;
+    font-weight: 800;
+}
+.tab-content {
+    display: none;
+    background: #fefdff;
+    padding: 48px 32px 34px 32px;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 9px 21px #f4e17133;
+    margin-bottom: 8px;
+    min-height: 220px;
+}
+.tab-content.active { display: block; animation: fadeInUp 0.95s;}
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(33px);} to { opacity: 1; transform: translateY(0); } }
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #e3631f;
+    font-weight: 700;
+    font-size: 1.08em;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 23px;
+    margin:12px 0 13px 0;
+}
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 15px 17px;
+    border: 2.5px solid #faedb9;
+    border-radius: 11px;
+    font-size: 1.09em;
+    background: #fffbf5;
+    transition: box-shadow 0.14s, border 0.14s;
+    margin-bottom: 2.5px;
+}
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: #fe934a;
+    box-shadow: 0 0 0 3px #ffeabb61;
+}
+.image-upload {
+    border: 2.7px dashed #f3b154;
+    border-radius: 10px;
+    padding: 38px;
+    text-align: center;
+    margin-top: 5px;
+    margin-bottom: 11px;
+    background:linear-gradient(116deg,#fffbe7 10%,#fffaed 160%);
+    transition: background 0.33s, border 0.13s;
+}
+.image-upload:hover { background: #fff6cc; border-color: #eb861f; }
+.image-preview { max-width: 360px; max-height: 360px; margin: 16px auto 6px auto; border-radius: 13px; box-shadow: 0 4px 19px #ffe17844; display: block;}
+.btn {
+    padding:13px 32px;
+    background: linear-gradient(114deg, #ffe207 24%, #51fdbb 114%);
+    color:#642883;
+    border:none;
+    border-radius: 11px;
+    font-size: 1.15em;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all .19s;
+    box-shadow: 0 5px 16px rgba(73,175,206,0.15);
+    margin: 11px 0 8px 0;
+    outline:none;
+}
+.btn:after {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0; top: 0;
+    opacity: 0; background:radial-gradient(circle,#fcee80 35%,#dda7ef 65%,transparent 100%);
+    pointer-events:none;
+    transition:opacity 0.38s;
+}
+.btn:active:after {opacity:0.23;}
+.btn:hover { box-shadow: 0 9px 22px #ffce009c; background: linear-gradient(113deg,#ffd607 11%,#fb5cd1 130%); color:white;}
+.results {
+    margin-top: 33px;
+    padding: 24px;
+    background: linear-gradient(120deg,#ffefed 80%,#e3fff7 200%);
+    border-radius: 15px;
+    display: none;
+    box-shadow: 0 3px 13px #ffecb418;
+}
+.results.show { display: block; animation: fadeInUp 0.65s;}
+.result-card { background:#fdf7f4; padding: 17px; margin-bottom: 14px; border-radius: 12px; box-shadow: 0 2px 12px #ffede7ab; animation: cardPop 0.6s;}
+@keyframes cardPop {
+    0%   {opacity:0; transform: scale(0.96);}
+    69%  {opacity:1; transform: scale(1.06);}
+    100% {opacity:1; transform: scale(1);}
+}
+.result-card h3 { color: #e3631f; margin-bottom: 10px; font-size: 1.15em; border-bottom: 2px solid #ffefbe; padding-bottom: 6px; font-weight:800;}
+.result-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #ffe7bb;}
+.result-item:last-child { border-bottom: none;}
+.result-label { font-weight: 700; color: #1e8c6b;}
+.result-value { color: #c83779; font-weight: 700; }
+.confidence-bar { height: 18px; background: #fff8d7; border-radius: 7px; overflow: hidden; margin-top: 8px;}
+.confidence-fill {
+    height:100%;
+    background:linear-gradient(90deg, #ffd033 0%, #3affe2 100%);
+    transition: width 1.09s;
+    display: flex; align-items: center; justify-content: center;
+    color: #a32fd6; font-weight: 700; font-size: 1em;
+}
+.loading { display: none; text-align: center; padding: 29px; }
+.loading.show { display: block; }
+.spinner { border: 6px solid #f8f9ea; border-top: 6px solid #fe9a24; border-radius: 50%; width: 44px; height: 44px; animation: spin 1s linear infinite; margin: 0 auto 19px;}
+@keyframes spin { 0% { transform: rotate(0deg);} 100% { transform: rotate(360deg);} }
+.error { background: #ff4757; color: white; padding: 13px; border-radius: 11px; margin-top: 17px; display: none;}
+.error.show { display: block;}
+.prediction-item { display: flex; justify-content: space-between; align-items: center; padding: 11px; background: #fff2eb; border-radius: 9px; margin-bottom: 7px;}
+.badge { background: #fa7d09; color: white; padding: 7px 13px; border-radius: 16px; font-size: 1.01em; font-weight: 800;}
+
+    </style>
+</head>
+<body>
+<div class="container animate__animated animate__fadeIn">
+    <div class="header animate__animated animate__zoomIn">
+        <h1>🌱 Smart Agricultural System</h1>
+        <div class="showcase animate__animated animate__fadeInDown">
+    <div class="showcase-card soil">
+        <span class="showcase-icon">🟤</span>
+        <span class="showcase-title">Soil Detection</span>
+    </div>
+    <div class="showcase-card crop">
+        <span class="showcase-icon">🌾</span>
+        <span class="showcase-title">Crop Recommendation</span>
+    </div>
+    <div class="showcase-card yield">
+        <span class="showcase-icon">📊</span>
+        <span class="showcase-title">Yield Prediction</span>
+    </div>
+</div>
+
+        <p>AI-Powered <span style="color:#67eaca;font-weight:bold;">Soil Detection</span> • <span style="color:#fae259;font-weight:bold;">Crop Recommendation</span> • <span style="color:#ff8c42;font-weight:bold;">Yield Prediction</span></p>
+        <svg class="wave" viewBox="0 0 1440 50"><path fill="#ffffff" fill-opacity="1" d="M0,32L80,32C160,32,320,32,480,29.3C640,27,800,21,960,13.3C1120,6,1280,-2,1360,-5.3L1440,-8L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"></path></svg>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="showTab('soil')">🌍 Soil Detection</button>
+        <button class="tab" onclick="showTab('crop')">🌾 Crop Recommendation</button>
+        <button class="tab" onclick="showTab('yield')">📊 Yield Prediction</button>
+    </div>
+
+    <!-- Soil Detection Tab -->
+    <div id="soil-tab" class="tab-content active">
+        <h2 style="color: #448aff; margin-bottom: 28px;">Soil Type Detection</h2>
+        <div class="form-group">
+            <label>Upload Soil Image</label>
+            <div class="image-upload" onclick="document.getElementById('soilImage').click()">
+                <div style="font-size: 2.8em;">📸</div>
+                <div style="color:#448aff;">Click to upload image</div>
+            </div>
+            <input type="file" id="soilImage" accept="image/*" style="display: none;" onchange="previewImage(this, 'soilPreview')">
+            <img id="soilPreview" class="image-preview" style="display: none;">
+        </div>
+        <button class="btn" onclick="detectSoil()">🔍 Detect Soil Type</button>
+        <div class="loading" id="soilLoading"><div class="spinner"></div><p>Analyzing...</p></div>
+        <div class="error" id="soilError"></div>
+        <div class="results" id="soilResults">
+            <div class="result-card">
+                <h3>🌍 Detected Soil Type</h3>
+                <div class="result-item"><span class="result-label">Soil Type:</span><span class="result-value" id="soilType">-</span></div>
+                <div class="result-item"><span class="result-label">Confidence:</span><span class="result-value" id="soilConfidence">-</span></div>
+                <div class="confidence-bar"><div class="confidence-fill" id="soilConfidenceBar" style="width: 0%"></div></div>
+            </div>
+            <div class="result-card">
+                <h3>📊 Soil Nutrients</h3>
+                <div class="grid">
+                    <div class="result-item"><span class="result-label">Nitrogen (N):</span><span class="result-value" id="soilN">-</span></div>
+                    <div class="result-item"><span class="result-label">Phosphorus (P):</span><span class="result-value" id="soilP">-</span></div>
+                    <div class="result-item"><span class="result-label">Potassium (K):</span><span class="result-value" id="soilK">-</span></div>
+                    <div class="result-item"><span class="result-label">pH Level:</span><span class="result-value" id="soilPh">-</span></div>
+                </div>
+            </div>
+            <div class="result-card"><h3>🏆 Top 3 Predictions</h3><div id="soilTop3"></div></div>
+        </div>
+    </div>
+
+    <!-- Crop Recommendation Tab -->
+    <div id="crop-tab" class="tab-content">
+        <h2 style="color: #fae259; margin-bottom: 28px;">Crop Recommendation</h2>
+        <div class="grid">
+            <div class="form-group"><label>Soil Type</label><select id="cropSoilType"></select></div>
+            <div class="form-group"><label>Nitrogen (N)</label><input type="number" id="cropN" placeholder="40"></div>
+            <div class="form-group"><label>Phosphorus (P)</label><input type="number" id="cropP" placeholder="30"></div>
+            <div class="form-group"><label>Potassium (K)</label><input type="number" id="cropK" placeholder="35"></div>
+            <div class="form-group"><label>Temperature (°C)</label><input type="number" id="cropTemp" placeholder="28" step="0.1"></div>
+            <div class="form-group"><label>Humidity (%)</label><input type="number" id="cropHumidity" placeholder="70" step="0.1"></div>
+            <div class="form-group"><label>pH Level</label><input type="number" id="cropPh" placeholder="6.8" step="0.01"></div>
+            <div class="form-group"><label>Rainfall (mm/year)</label><input type="number" id="cropRainfall" placeholder="1200" step="0.1"></div>
+        </div>
+        <button class="btn" onclick="recommendCrop()">🌾 Recommend Crop</button>
+        <div class="loading" id="cropLoading"><div class="spinner"></div><p>Analyzing...</p></div>
+        <div class="error" id="cropError"></div>
+        <div class="results" id="cropResults">
+            <div class="result-card">
+                <h3>🌾 Recommended Crop</h3>
+                <div class="result-item"><span class="result-label">Crop:</span><span class="result-value" id="cropName">-</span></div>
+                <div class="result-item"><span class="result-label">Confidence:</span><span class="result-value" id="cropConfidence">-</span></div>
+                <div class="confidence-bar"><div class="confidence-fill" id="cropConfidenceBar" style="width: 0%"></div></div>
+            </div>
+            <div class="result-card"><h3>🏆 Top 5 Recommendations</h3><div id="cropTop5"></div></div>
+        </div>
+    </div>
+
+    <!-- Yield Prediction Tab -->
+    <div id="yield-tab" class="tab-content">
+        <h2 style="color: #ff8c42; margin-bottom: 28px;">Yield Prediction</h2>
+        <div class="grid">
+            <div class="form-group"><label>Crop</label><select id="yieldCrop"></select></div>
+            <div class="form-group"><label>Year</label><input type="number" id="yieldYear" value="2024"></div>
+            <div class="form-group"><label>Season</label><select id="yieldSeason"></select></div>
+            <div class="form-group"><label>State</label><select id="yieldState"></select></div>
+            <div class="form-group"><label>Area (hectares)</label><input type="number" id="yieldArea" placeholder="10" step="0.1"></div>
+            <div class="form-group"><label>Production (tons)</label><input type="number" id="yieldProduction" placeholder="50" step="0.1"></div>
+            <div class="form-group"><label>Rainfall (mm)</label><input type="number" id="yieldRainfall" placeholder="1200" step="0.1"></div>
+            <div class="form-group"><label>Fertilizer (kg)</label><input type="number" id="yieldFertilizer" placeholder="150" step="0.1"></div>
+            <div class="form-group"><label>Pesticide (kg)</label><input type="number" id="yieldPesticide" placeholder="20" step="0.1"></div>
+        </div>
+        <button class="btn" onclick="predictYield()">📊 Predict Yield</button>
+        <div class="loading" id="yieldLoading"><div class="spinner"></div><p>Calculating...</p></div>
+        <div class="error" id="yieldError"></div>
+        <div class="results" id="yieldResults">
+            <div class="result-card">
+                <h3>📊 Yield Prediction</h3>
+                <div class="result-item"><span class="result-label">Predicted Yield:</span><span class="result-value" id="yieldValue">-</span></div>
+                <div class="result-item"><span class="result-label">Total Production:</span><span class="result-value" id="yieldTotal">-</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+window.onload = function() {
+    loadMetadata();
+};
+
+function loadMetadata() {
+    fetch('/api/get-metadata')
+        .then(response => response.json())
+        .then(data => {
+            populateSelect('cropSoilType', data.soil_types);
+            populateSelect('yieldCrop', data.crop_types);
+            populateSelect('yieldSeason', data.seasons);
+            populateSelect('yieldState', data.states);
+            console.log('All dropdowns populated!');
+        })
+        .catch(error => {
+            alert('Error loading dropdown options. Please refresh the page.');
+        });
+}
+
+function populateSelect(id, options) {
+    const select = document.getElementById(id);
+    select.innerHTML = '';
+    const defaultOption = document.createElement('option');
+    defaultOption.value = '';
+    defaultOption.textContent = 'Select...';
+    select.appendChild(defaultOption);
+    options.forEach(option => {
+        const opt = document.createElement('option');
+        opt.value = option;
+        opt.textContent = option;
+        select.appendChild(opt);
+    });
+}
+
+function showTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+    document.getElementById(tabName + '-tab').classList.add('active');
+    event.target.classList.add('active');
+}
+
+function previewImage(input, previewId) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById(previewId).src = e.target.result;
+            document.getElementById(previewId).style.display = 'block';
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+function showLoading(id) {
+    document.getElementById(id).classList.add('show');
+}
+
+function hideLoading(id) {
+    document.getElementById(id).classList.remove('show');
+}
+
+function showError(id, message) {
+    const errorDiv = document.getElementById(id);
+    errorDiv.textContent = message;
+    errorDiv.classList.add('show');
+    setTimeout(() => errorDiv.classList.remove('show'), 5000);
+}
+
+function detectSoil() {
+    const fileInput = document.getElementById('soilImage');
+    if (!fileInput.files[0]) {
+        showError('soilError', 'Please upload a soil image!');
+        return;
+    }
+    const formData = new FormData();
+    formData.append('image', fileInput.files[0]);
+    showLoading('soilLoading');
+    document.getElementById('soilResults').classList.remove('show');
+    fetch('/api/soil-predict', {method: 'POST', body: formData})
+    .then(response => response.json())
+    .then(data => {
+        hideLoading('soilLoading');
+        if (data.success) {
+            document.getElementById('soilType').textContent = data.soil_type;
+            document.getElementById('soilConfidence').textContent = (data.confidence * 100).toFixed(2) + '%';
+            document.getElementById('soilConfidenceBar').style.width = (data.confidence * 100) + '%';
+            document.getElementById('soilConfidenceBar').textContent = (data.confidence * 100).toFixed(1) + '%';
+            document.getElementById('soilN').textContent = data.nutrients.N;
+            document.getElementById('soilP').textContent = data.nutrients.P;
+            document.getElementById('soilK').textContent = data.nutrients.K;
+            document.getElementById('soilPh').textContent = data.nutrients.ph;
+            let top3Html = '';
+            if (data.top3) {
+                data.top3.forEach((item, i) => {
+                    top3Html += `<div class="prediction-item"><span>${i+1}. ${item.soil}</span><span class="badge">${(item.confidence*100).toFixed(1)}%</span></div>`;
+                });
+            }
+            document.getElementById('soilTop3').innerHTML = top3Html;
+            document.getElementById('soilResults').classList.add('show');
+        } else {
+            showError('soilError', data.error);
+        }
+    })
+    .catch(error => {
+        hideLoading('soilLoading');
+        showError('soilError', 'Error: ' + error);
+    });
+}
+
+function recommendCrop() {
+    const soil = document.getElementById('cropSoilType').value;
+    const N = document.getElementById('cropN').value;
+    const P = document.getElementById('cropP').value;
+    const K = document.getElementById('cropK').value;
+    const temp = document.getElementById('cropTemp').value;
+    const humidity = document.getElementById('cropHumidity').value;
+    const ph = document.getElementById('cropPh').value;
+    const rainfall = document.getElementById('cropRainfall').value;
+    if (!soil || !N || !P || !K || !temp || !humidity || !ph || !rainfall) {
+        showError('cropError', 'Please fill all fields!');
+        return;
+    }
+    showLoading('cropLoading');
+    document.getElementById('cropResults').classList.remove('show');
+    fetch('/api/crop-recommend', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            soil_type: soil, N: parseFloat(N), P: parseFloat(P), K: parseFloat(K),
+            temperature: parseFloat(temp), humidity: parseFloat(humidity),
+            ph: parseFloat(ph), rainfall: parseFloat(rainfall)
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoading('cropLoading');
+        if (data.success) {
+            document.getElementById('cropName').textContent = data.recommended_crop;
+            document.getElementById('cropConfidence').textContent = (data.confidence * 100).toFixed(2) + '%';
+            document.getElementById('cropConfidenceBar').style.width = (data.confidence * 100) + '%';
+            document.getElementById('cropConfidenceBar').textContent = (data.confidence * 100).toFixed(1) + '%';
+            let top5Html = '';
+            if (data.top5) {
+                data.top5.forEach((item, i) => {
+                    top5Html += `<div class="prediction-item"><span>${i+1}. ${item.crop}</span><span class="badge">${(item.confidence*100).toFixed(1)}%</span></div>`;
+                });
+            }
+            document.getElementById('cropTop5').innerHTML = top5Html;
+            document.getElementById('cropResults').classList.add('show');
+        } else {
+            showError('cropError', data.error);
+        }
+    })
+    .catch(error => {
+        hideLoading('cropLoading');
+        showError('cropError', 'Error: ' + error);
+    });
+}
+
+function predictYield() {
+    const crop = document.getElementById('yieldCrop').value;
+    const year = document.getElementById('yieldYear').value;
+    const season = document.getElementById('yieldSeason').value;
+    const state = document.getElementById('yieldState').value;
+    const area = document.getElementById('yieldArea').value;
+    const production = document.getElementById('yieldProduction').value;
+    const rainfall = document.getElementById('yieldRainfall').value;
+    const fertilizer = document.getElementById('yieldFertilizer').value;
+    const pesticide = document.getElementById('yieldPesticide').value;
+    if (!crop || !season || !state || !area || !production || !rainfall || !fertilizer || !pesticide) {
+        showError('yieldError', 'Please fill all fields!');
+        return;
+    }
+    showLoading('yieldLoading');
+    document.getElementById('yieldResults').classList.remove('show');
+    fetch('/api/yield-predict', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            crop_name: crop, year: parseInt(year), season: season, state: state,
+            area: parseFloat(area), production: parseFloat(production),
+            annual_rainfall: parseFloat(rainfall), fertilizer: parseFloat(fertilizer), pesticide: parseFloat(pesticide)
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoading('yieldLoading');
+        if (data.success) {
+            document.getElementById('yieldValue').textContent = data.predicted_yield + ' tons/ha';
+            document.getElementById('yieldTotal').textContent = data.total_production + ' tons';
+            document.getElementById('yieldResults').classList.add('show');
+        } else {
+            showError('yieldError', data.error);
+        }
+    })
+    .catch(error => {
+        hideLoading('yieldLoading');
+        showError('yieldError', 'Error: ' + error);
+    });
+}
+</script>
+</body>
+</html>
